@@ -48,3 +48,5 @@ assets/                        3D models used by the PyVista scene
 ## Team notes
 
 The `src/GPTCircuit*.py` files are earlier circuit prototypes kept for reference. The active ansatz is the one built by `Grid.BuildQuantumCircuit` in [src/Grid.py](src/Grid.py), which [src/problems/wildfire/problem.py](src/problems/wildfire/problem.py) now calls.
+
+See output folder for images.
