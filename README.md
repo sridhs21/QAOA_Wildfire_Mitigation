@@ -1,8 +1,37 @@
-# Quantum Hackathon: Wildfire Mitigation with QAOA
+# Wildfire Mitigation with QAOA
 
-This repository holds our hackathon submission. The project frames a wildfire mitigation question as a combinatorial optimization problem and solves it with a Quantum Approximate Optimization Algorithm (QAOA) pipeline that can run on Qiskit simulators, qBraid environments, and real IBM hardware.
+A quantum optimization pipeline that decides where to plant fire-retardant Toyon shrubs so that the fewest pairs of adjacent dry-brush cells remain connected, breaking up fuel clusters before a fire can spread. The problem is cast as a graph optimization problem and solved with a Quantum Approximate Optimization Algorithm (QAOA) circuit that runs on Qiskit simulators, qBraid environments, and real IBM hardware.
 
-The short version of the idea: given a map of dry brush and a fixed budget of Toyon shrubs, where should the shrubs go so that the fewest pairs of adjacent brush cells remain next to each other? Each Toyon plant slows the spread of fire, so breaking up brush clusters is the goal.
+<table>
+  <tr>
+    <td align="center"><b>2D Risk & Fuel Map</b></td>
+    <td align="center"><b>3D Scene (3×3 grid)</b></td>
+  </tr>
+  <tr>
+    <td><img src="outputs/2D_3x3_simple_visualization.png" alt="2D risk map and fuel map with optimal Toyon placements marked in cyan" width="420"/></td>
+    <td><img src="outputs/3D_3x3_2_shrubs_visualized_render.png" alt="3D PyVista render of the 3×3 grid: forest-green risk tiles, cyan Toyon trees, and dry bush markers" width="420"/></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center"><b>3D Scene: full challenge scale (10×10 grid, 10 Toyon plantings)</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="outputs/3D_10x10_visualized_render.png" alt="3D PyVista render of the full 10×10 hillside grid with 10 QAOA-selected Toyon placements" width="860"/></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center"><b>Benchmark Dashboard: balanced vs aggressive compilation, Aer vs Clifford</b></td>
+  </tr>
+  <tr>
+    <td><img src="outputs/benchmark_result.png" alt="6-panel benchmark dashboard showing fire-break quality scores, circuit depth, 2-qubit gate count, approximation ratio, SPSA loss convergence, and strategy summary" width="860"/></td>
+  </tr>
+</table>
+
+The 2D charts show the risk and fuel maps after a 3×3 Clifford run: the **Risk Map** (heat, darker red = higher adjacency risk) and the **Fuel Map** (green cells = dry brush, white = cleared), with cyan dots marking the QAOA-selected Toyon placements. The 3×3 3D render gives a spatial read of that same small solution. The full-scale 10×10 render above shows the pipeline operating at the target problem size (N=100 nodes, K=10 Toyon plantings), matching the exact specification from the challenge. The benchmark dashboard captures a matrix run across two compilation strategies (balanced opt-1 / aggressive opt-3) and two backends (Aer statevector / Clifford stabilizer), showing quality scores, compiled resource cost, and SPSA convergence side by side.
 
 ## Where to read next
 
@@ -49,4 +78,6 @@ assets/                        3D models used by the PyVista scene
 
 The `src/GPTCircuit*.py` files are earlier circuit prototypes kept for reference. The active ansatz is the one built by `Grid.BuildQuantumCircuit` in [src/Grid.py](src/Grid.py), which [src/problems/wildfire/problem.py](src/problems/wildfire/problem.py) now calls.
 
-See output folder for images.
+---
+
+*This project was originally submitted to the qBraid Quantum Challenge.*
