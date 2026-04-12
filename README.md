@@ -80,4 +80,4 @@ The `src/GPTCircuit*.py` files are earlier circuit prototypes kept for reference
 
 ---
 
-*This project was originally submitted to the qBraid Quantum Challenge.*
+*This project was originally submitted to the RPI Quantum Hackathon and the qBraid Quantum Challenge.*
